@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lhkkhl89-star.github.io/Maycoco/sitemap.xml
