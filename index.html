@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>MAYCOCO · 쌍문동 속눈썹</title>
+<style>
+  :root {
+    --bg: #1B1C1F;
+    --surface: #23252A;
+    --ink: #F4F1EA;
+    --muted: #ABA79E;
+    --gold: #D6C2A5;
+    --line: rgba(214, 194, 165, 0.2);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.55;
+    padding-bottom: 40px;
+  }
+  .hero {
+    text-align: center;
+    padding: 28px 20px 24px;
+    border-bottom: 1px solid var(--line);
+  }
+  .logo-img {
+    width: 190px;
+    max-width: 72%;
+    height: auto;
+    display: block;
+    margin: 0 auto 10px;
+  }
+  .tagline {
+    font-size: 13px;
+    color: var(--gold);
+    letter-spacing: 0.08em;
+    font-weight: 500;
+  }
+  .badges {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .badge {
+    font-size: 12px;
+    color: var(--ink);
+    background: rgba(255,255,255,0.06);
+    border: 1px solid var(--line);
+    padding: 5px 11px;
+    border-radius: 999px;
+  }
+  .wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 20px 16px 0;
+  }
+  .event-box {
+    background: linear-gradient(145deg, #27292F 0%, #1F2024 100%);
+    border: 1px solid rgba(214, 194, 165, 0.4);
+    border-radius: 16px;
+    padding: 18px 16px;
+    margin-bottom: 22px;
+  }
+  .eyebrow {
+    font-family: "Bodoni Moda", Georgia, serif;
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    color: var(--gold);
+    margin-bottom: 4px;
+  }
+  .event-title {
+    font-size: 16.5px;
+    font-weight: 700;
+    margin: 0 0 12px;
+  }
+  .event-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .event-list li {
+    position: relative;
+    padding-left: 14px;
+    font-size: 13.5px;
+    color: #E4E0D8;
+    margin-bottom: 8px;
+  }
+  .event-list li::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+  }
+  .event-list li:last-child { margin-bottom: 0; }
+  .menu-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 14px;
+    overflow-x: auto;
+  }
+  .mtab {
+    background: var(--surface);
+    color: var(--muted);
+    border: 1px solid var(--line);
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .mtab.active {
+    background: var(--gold);
+    color: #1B1C1F;
+    border-color: var(--gold);
+  }
+  .cat-block { margin-bottom: 18px; }
+  .cat-block.hidden { display: none; }
+  .cat-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin: 0 2px 8px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--line);
+  }
+  .cat-en {
+    font-family: "Bodoni Moda", Georgia, serif;
+    font-size: 15px;
+    letter-spacing: 0.12em;
+    color: var(--gold);
+  }
+  .cat-ko { font-size: 12.5px; color: var(--muted); }
+  .menu-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 13px 15px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .row:last-child { border-bottom: none; }
+  .row.sub {
+    background: rgba(0,0,0,0.16);
+    padding-left: 24px;
+  }
+  .m-name { font-size: 14.5px; font-weight: 600; }
+  .m-desc { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+  .m-price {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--gold);
+    white-space: nowrap;
+  }
+  .info-box {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 16px;
+    margin-top: 20px;
+  }
+  .info-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 13.5px;
+    padding: 6px 0;
+  }
+  .info-label { color: var(--muted); flex-shrink: 0; }
+  .info-val { text-align: right; color: var(--ink); }
+</style>
+</head>
+<body>
+<div class="hero">
+  <img class="logo-img" src="logo.png" alt="MAYCOCO">
+  <div class="tagline">SSANGMUN · PRIVATE LASH STUDIO</div>
+  <div class="badges">
+    <span class="badge">섬세한 1:1 시술</span>
+    <span class="badge">100% 예약제</span>
+    <span class="badge">주차 1대 가능</span>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="event-box">
+    <div class="eyebrow">OPEN EVENT</div>
+    <h2 class="event-title">첫 방문 고객 혜택</h2>
+    <ul class="event-list">
+      <li><b>아찔 뷰러펌</b> → 케라틴 딥 클리닉 + 블랙 틴팅 무료 업그레이드 또는 5,000원 할인</li>
+      <li><b>속눈썹 연장</b> → 시술 5,000원 할인 또는 리터치 10,000원 할인 · 연장 시술 후 선택</li>
+    </ul>
+  </div>
+
+  <div class="menu-tabs">
+    <button class="mtab active" data-cat="all">전체 메뉴</button>
+    <button class="mtab" data-cat="perm">속눈썹 펌</button>
+    <button class="mtab" data-cat="ext">속눈썹 연장</button>
+    <button class="mtab" data-cat="etc">제거 · 특수</button>
+    <button class="mtab" data-cat="guide">비교 · 주의사항</button>
+  </div>
+
+  <div class="cat-block" data-group="perm">
+    <div class="cat-head">
+      <span class="cat-en">LASH PERM</span>
+      <span class="cat-ko">속눈썹 펌</span>
+    </div>
+    <div class="menu-card">
+      <div class="row">
+        <div>
+          <div class="m-name">케라틴 딥 클리닉 펌 + 블랙 틴팅</div>
+          <div class="m-desc">영양 케어와 또렷한 마스카라 효과까지 한 번에</div>
+        </div>
+        <div class="m-price">45,000원</div>
+      </div>
+      <div class="row">
+        <div>
+          <div class="m-name">케라틴 딥 클리닉 펌 또는 블랙 틴팅</div>
+          <div class="m-desc">눈매와 모질에 맞춘 1:1 맞춤 펌</div>
+        </div>
+        <div class="m-price">40,000원</div>
+      </div>
+      <div class="row">
+        <div>
+          <div class="m-name">아찔 뷰러펌</div>
+          <div class="m-desc">자연스럽고 깔끔하게 올라가는 기본 컬링</div>
+        </div>
+        <div class="m-price">35,000원</div>
+      </div>
+      <div class="row">
+        <div>
+          <div class="m-name">펌 + 포인트 연장 (현장 디자인)</div>
+          <div class="m-desc">펌 후 부족한 부분만 포인트로 채워주는 디자인</div>
+        </div>
+        <div class="m-price">70,000원</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cat-block" data-group="ext">
+    <div class="cat-head">
+      <span class="cat-en">EXTENSION</span>
+      <span class="cat-ko">속눈썹 연장</span>
+    </div>
+    <div class="menu-card">
+      <div class="row">
+        <div>
+          <div class="m-name">코코메이래쉬 200~300% (×2 / ×3)</div>
+          <div class="m-desc">풍성하고 깊이감 있는 고밀도 연장</div>
+        </div>
+        <div class="m-price">70,000원</div>
+      </div>
+      <div class="row">
+        <div>
+          <div class="m-name">99% 맞춤 래쉬</div>
+          <div class="m-desc">색상 · 두께 · 길이 · 컬 모두 선택 가능</div>
+        </div>
+        <div class="m-price">60,000원</div>
+      </div>
+      <div class="row sub">
+        <div>
+          <div class="m-name">└ 3주 리터치 (2회 가능)</div>
+          <div class="m-desc">기존 모 절반 정도 정리 후 깔끔하게 진행</div>
+        </div>
+        <div class="m-price">40,000원</div>
+      </div>
+      <div class="row">
+        <div>
+          <div class="m-name">70~80% 내추럴 래쉬</div>
+          <div class="m-desc">색상 · 두께 · 길이 · 컬 선택 가능한 자연스러운 볼륨</div>
+        </div>
+        <div class="m-price">50,000원</div>
+      </div>
+      <div class="row sub">
+        <div>
+          <div class="m-name">└ 3주 리터치 (2회 가능)</div>
+          <div class="m-desc">기존 모 절반 정도 정리 후 깔끔하게 진행</div>
+        </div>
+        <div class="m-price">40,000원</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cat-block" data-group="etc">
+    <div class="cat-head">
+      <span class="cat-en">CARE & SPECIAL</span>
+      <span class="cat-ko">제거 · 특수 디자인</span>
+    </div>
+    <div class="menu-card">
+      <div class="row">
+        <div>
+          <div class="m-name">타샵 제거</div>
+        </div>
+        <div class="m-price">5,000원</div>
+      </div>
+      <div class="row">
+        <div>
+          <div class="m-name">딥포인트 · 애니메 등 특수 디자인</div>
+          <div class="m-desc">사전 상담 후 눈매 맞춤 디자인</div>
+        </div>
+        <div class="m-price">80,000원</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cat-block" data-group="guide">
+    <div class="cat-head">
+      <span class="cat-en">PERM VS EXTENSION</span>
+      <span class="cat-ko">펌 · 연장 비교</span>
+    </div>
+    <div class="menu-card">
+      <div class="row">
+        <div>
+          <div class="m-name">속눈썹 펌 (유지 약 4~6주)</div>
+          <div class="m-desc">내 속눈썹을 바짝 올려 자연스럽고 관리가 편해요. 세안·오일 클렌징이 자유로워 뷰러·마스카라가 귀찮은 분께 추천해요.</div>
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <div class="m-name">속눈썹 연장 (유지 약 3~4주)</div>
+          <div class="m-desc">숱·길이·컬까지 원하는 대로 풍성하게 연출할 수 있어요. 3주 내 리터치가 가능하고 민낯에도 또렷한 눈매를 원할 때 추천해요.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cat-block" data-group="guide">
+    <div class="cat-head">
+      <span class="cat-en">AFTERCARE</span>
+      <span class="cat-ko">시술 후 주의사항</span>
+    </div>
+    <div class="menu-card">
+      <div class="row">
+        <div>
+          <div class="m-name">시술 당일 물·스팀 피하기</div>
+          <div class="m-desc">시술 후 4~6시간은 세안, 사우나, 찜질방 등 물기와 습기를 피해 주세요.</div>
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <div class="m-name">클렌징 &amp; 일상 관리 (연장 시)</div>
+          <div class="m-desc">오일·유분이 많은 클렌저는 피하고 워터·젤 타입으로 살살 세안해 주세요. 눈을 비비거나 억지로 떼지 마세요.</div>
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <div class="m-name">에센스 &amp; 브러시 케어</div>
+          <div class="m-desc">전용 브러시로 가볍게 빗어 주고 속눈썹 영양제를 발라 주면 컬과 유지력이 훨씬 오래가요.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="info-box">
+    <div class="eyebrow">STUDIO INFO</div>
+    <div class="info-row">
+      <span class="info-label">오픈 예정</span>
+      <span class="info-val">2027년 2월 · 서울 도봉구 쌍문동</span>
+    </div>
+    <div class="info-row">
+      <span class="info-label">주차</span>
+      <span class="info-val">매장 앞 1대 가능 (사전 문의)</span>
+    </div>
+    <div class="info-row">
+      <span class="info-label">인스타그램</span>
+      <span class="info-val">@0608owe</span>
+    </div>
+    <div class="info-row">
+      <span class="info-label">네이버 예약</span>
+      <span class="info-val" style="color:var(--gold);">플레이스 오픈 후 바로 연결 예정</span>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll('.mtab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.mtab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const cat = btn.dataset.cat;
+      document.querySelectorAll('.cat-block').forEach(block => {
+        block.classList.toggle('hidden', cat !== 'all' && block.dataset.group !== cat);
+      });
+    });
+  });
+</script>
+</body>
+</html>
